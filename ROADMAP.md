@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Next:** move the merge into the browser and drop the backend. See [the plan](docs/client-side-merge-plan.md). It replaces the Hetzner items below.
+
 ## Phase 1 — MVP (parse + merge)
 
 The minimum useful tool: upload `.fit` files on Android, merge them, download the result.
