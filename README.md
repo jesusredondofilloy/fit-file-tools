@@ -1,4 +1,4 @@
-# FIT File Tools
+# Tracksplice
 
 Merge Garmin `.fit` activities into one file, in your browser: https://fit-files-three.vercel.app
 

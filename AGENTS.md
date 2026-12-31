@@ -4,7 +4,7 @@ Instructions for AI coding agents working on this repository.
 
 ## Project Summary
 
-FIT File Tools is a PWA that merges Garmin `.fit` activities in the browser. It's a static React + Vite app on Vercel, with no server. Its main use is merging two or more files on Android from the installed app.
+Tracksplice is a PWA that merges Garmin `.fit` activities in the browser. It's a static React + Vite app on Vercel, with no server. Its main use is merging two or more files on Android from the installed app.
 
 See `ARCHITECTURE.md` for the design and for how each FIT message type is handled.
 

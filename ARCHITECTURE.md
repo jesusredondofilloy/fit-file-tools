@@ -68,6 +68,7 @@ An optional message that can't be written is left out. A record, lap, session or
 - **Material 3** through `@material/web`, using its design tokens directly. Cards, notices and the snackbar are built from the same tokens, as the library has none.
 - **Neutral colours with one accent**, blue, used for the joined line and focus. Light and dark follow the system.
 - **The line is the interface**. One panel shows each route as a line, and merging joins them. Without GPS it draws elevation, heart rate, power or speed. No map tiles, as they would send the location to a server.
+- **No share button**. Chrome on Android only shares common file types, such as images and PDFs. It refuses `.fit` files even though `navigator.canShare` accepts them.
 
 ## Offline and privacy
 

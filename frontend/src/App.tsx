@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ActivityList } from "./components/ActivityList.tsx";
+import { AppMenu } from "./components/AppMenu.tsx";
 import { Icon } from "./components/Icon.tsx";
+import { Logo } from "./components/Logo.tsx";
 import { Notice } from "./components/Notice.tsx";
 import { RouteStage } from "./components/RouteStage.tsx";
 import { Snackbar, type SnackbarMessage } from "./components/Snackbar.tsx";
@@ -63,7 +65,6 @@ export default function App() {
   const [busy, setBusy] = useState<"reading" | "merging">();
   const [snackbar, setSnackbar] = useState<SnackbarMessage>();
   const [announcement, setAnnouncement] = useState("");
-  const [cantShare, setCantShare] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const doneTitle = useRef<HTMLHeadingElement>(null);
   const actions = useRef<HTMLDivElement>(null);
@@ -157,17 +158,6 @@ export default function App() {
     }
   }
 
-  async function share(file: File): Promise<void> {
-    try {
-      await navigator.share({ files: [file] });
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      // Some phones say yes to canShare and still refuse the file type.
-      setCantShare(true);
-      notify("This device can't share .fit files. The saved copy is in your downloads.");
-    }
-  }
-
   async function startOver(): Promise<void> {
     setSnackbar(undefined);
     await animate(() => setState(EMPTY));
@@ -181,16 +171,14 @@ export default function App() {
   const { activities, review, problems, merged, mergeFailed } = state;
   const overlaps = review?.overlaps ?? [];
   const phase = merged ? "done" : activities.length > 0 ? "files" : "empty";
-  const canShare = !cantShare && merged !== undefined && (navigator.canShare?.({ files: [merged.file] }) ?? false);
   const partial = (review?.partial ?? []).map((figure) => FIGURE_NAMES[figure]).filter((name) => name !== undefined);
 
   return (
     <div className="app" data-phase={phase}>
       <header className="top-bar">
-        <h1>FIT File Tools</h1>
-        <md-icon-button href="https://github.com/jesusredondofilloy" target="_blank" aria-label="GitHub, opens in a new tab">
-          <Icon name="github" />
-        </md-icon-button>
+        <Logo />
+        <h1>Tracksplice</h1>
+        <AppMenu />
       </header>
 
       <main>
@@ -214,7 +202,7 @@ export default function App() {
                   {plural(activities.length, "activity", "activities")} merged
                 </h2>
                 <p>
-                  Look for <span className="file-name">{merged.file.name}</span> in your downloads.
+                  Look for <span className="file-name">{merged.file.name}</span> in your downloads. You can share it from there.
                 </p>
               </div>
             </div>
@@ -325,11 +313,6 @@ export default function App() {
           )}
           {merged && (
             <>
-              {canShare && (
-                <md-filled-tonal-icon-button aria-label="Share" onClick={() => void share(merged.file)}>
-                  <Icon name="share" />
-                </md-filled-tonal-icon-button>
-              )}
               <md-filled-tonal-button onClick={() => save(merged.file)}>Save again</md-filled-tonal-button>
               <md-filled-button onClick={() => void startOver()}>Start over</md-filled-button>
             </>

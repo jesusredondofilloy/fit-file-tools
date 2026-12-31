@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "FIT File Tools",
-  "short_name": "FIT Tools",
+  "name": "Tracksplice",
+  "short_name": "Tracksplice",
   "description": "Merge Garmin .fit activities into one file, on your own device.",
   "lang": "en",
   "start_url": "/",

@@ -67,18 +67,49 @@ body {
 .top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
   height: calc(64px + env(safe-area-inset-top));
   padding-top: env(safe-area-inset-top);
 }
 
 .top-bar h1 {
+  flex: 1;
   font: var(--type-title-large);
 }
 
-.top-bar md-icon-button {
+.logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  fill: none;
+  stroke: var(--md-sys-color-on-surface);
+  stroke-width: 42;
+  stroke-linecap: round;
+}
+
+.logo-accent {
+  stroke: var(--md-sys-color-tertiary);
+}
+
+.logo circle {
+  fill: var(--md-sys-color-surface);
+  stroke-width: 24;
+}
+
+.app-menu {
+  position: relative;
+  margin-inline-end: -12px;
+}
+
+.app-menu md-icon-button {
   --md-icon-button-icon-color: var(--md-sys-color-on-surface-variant);
-  margin-inline-end: -8px;
+}
+
+.app-menu md-menu {
+  min-width: 160px;
+  --md-menu-container-color: var(--md-sys-color-surface-container-highest);
+  --md-menu-container-shape: var(--md-sys-shape-corner-large);
+  --md-menu-item-container-color: transparent;
 }
 
 main {
