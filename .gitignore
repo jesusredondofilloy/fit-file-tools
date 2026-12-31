@@ -35,3 +35,7 @@ coverage/
 
 # Claude / agent caches
 .claude/
+
+# FIT files hold personal data and must never be committed
+*.fit
+*.FIT
