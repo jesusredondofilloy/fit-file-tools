@@ -1,0 +1,85 @@
+/*
+ * Material 3 tokens. The scheme is Material's monochrome variant (true greys)
+ * with one accent, the tertiary role, kept for the merged line and its check.
+ */
+@font-face {
+  font-family: "Google Sans Flex";
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --md-sys-color-primary: light-dark(#000000, #ffffff);
+  --md-sys-color-on-primary: light-dark(#ffffff, #1b1b1b);
+  --md-sys-color-secondary: light-dark(#5e5e5e, #c6c6c6);
+  --md-sys-color-on-secondary: light-dark(#ffffff, #1b1b1b);
+  --md-sys-color-secondary-container: light-dark(#dadada, #474747);
+  --md-sys-color-on-secondary-container: light-dark(#1b1b1b, #e2e2e2);
+  --md-sys-color-tertiary: light-dark(#1f5fd6, #a9c7ff);
+  --md-sys-color-error: light-dark(#ba1a1a, #ffb4ab);
+  --md-sys-color-error-container: light-dark(#ffdad6, #5c1a17);
+  --md-sys-color-on-error-container: light-dark(#410002, #ffdad6);
+  --md-sys-color-surface: light-dark(#f9f9f9, #131313);
+  --md-sys-color-surface-container-low: light-dark(#f3f3f3, #1b1b1b);
+  --md-sys-color-surface-container: light-dark(#eeeeee, #1f1f1f);
+  --md-sys-color-surface-container-high: light-dark(#e8e8e8, #2a2a2a);
+  --md-sys-color-surface-container-highest: light-dark(#e2e2e2, #353535);
+  --md-sys-color-on-surface: light-dark(#1b1b1b, #e2e2e2);
+  --md-sys-color-on-surface-variant: light-dark(#474747, #c6c6c6);
+  --md-sys-color-outline: light-dark(#777777, #919191);
+  --md-sys-color-outline-variant: light-dark(#c6c6c6, #474747);
+  --md-sys-color-inverse-surface: light-dark(#303030, #e2e2e2);
+  --md-sys-color-inverse-on-surface: light-dark(#f1f1f1, #303030);
+  --md-sys-color-inverse-primary: light-dark(#ffffff, #000000);
+  --md-sys-color-shadow: #000000;
+
+  /* Type */
+  --md-ref-typeface-brand: "Google Sans Flex", Roboto, system-ui, sans-serif;
+  --md-ref-typeface-plain: "Google Sans Flex", Roboto, system-ui, sans-serif;
+  --type-display-small: 500 2.25rem / 2.75rem var(--md-ref-typeface-brand);
+  --type-headline-large: 500 2rem / 2.5rem var(--md-ref-typeface-brand);
+  --type-title-large: 500 1.375rem / 1.75rem var(--md-ref-typeface-brand);
+  --type-title-medium: 600 1rem / 1.5rem var(--md-ref-typeface-plain);
+  --type-title-small: 600 0.875rem / 1.25rem var(--md-ref-typeface-plain);
+  --type-body-large: 400 1rem / 1.5rem var(--md-ref-typeface-plain);
+  --type-body-medium: 400 0.875rem / 1.25rem var(--md-ref-typeface-plain);
+  --type-label-medium: 500 0.75rem / 1rem var(--md-ref-typeface-plain);
+
+  /* Shape */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Motion */
+  --md-sys-motion-easing-emphasized: linear(
+    0, 0.002, 0.01 3.6%, 0.034, 0.074 9.1%, 0.128 11.4%, 0.194 13.4%, 0.271 15%, 0.344 16.1%, 0.544, 0.66 20.6%,
+    0.717 22.4%, 0.765 24.6%, 0.808 27.3%, 0.845 30.4%, 0.883 35.1%, 0.916 40.6%, 0.942 47.2%, 0.963 55%, 0.979 64%,
+    0.991 74.4%, 0.998 86.4%, 1
+  );
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-long2: 500ms;
+
+  /* The main button is the taller size from Material 3 Expressive. */
+  --md-filled-button-container-height: 56px;
+  --md-filled-button-label-text-size: 1rem;
+  --md-filled-button-label-text-weight: 600;
+  --md-filled-tonal-button-container-height: 56px;
+  --md-filled-tonal-button-label-text-size: 1rem;
+  --md-filled-tonal-button-label-text-weight: 600;
+  --md-filled-tonal-icon-button-container-width: 56px;
+  --md-filled-tonal-icon-button-container-height: 56px;
+  --md-focus-ring-color: var(--md-sys-color-tertiary);
+}
