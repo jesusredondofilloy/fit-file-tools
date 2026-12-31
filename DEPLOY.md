@@ -1,6 +1,6 @@
 # Deployment
 
-The app is a static site on Vercel, at https://fit-files-three.vercel.app. There is no server and there are no environment variables.
+The app is a static site on Vercel, at https://tracksplice.vercel.app. There is no server and there are no environment variables.
 
 | Setting | Value |
 |---|---|

@@ -1,6 +1,6 @@
 # Tracksplice
 
-Merge Garmin `.fit` activities into one file, in your browser: https://fit-files-three.vercel.app
+Merge Garmin `.fit` activities into one file, in your browser: https://tracksplice.vercel.app
 
 Useful when one ride ended up as two activities, because the battery died, the timer was stopped by mistake or a transfer split the day.
 
