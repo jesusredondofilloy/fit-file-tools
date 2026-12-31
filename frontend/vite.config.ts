@@ -1,51 +1,52 @@
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+/**
+ * Activity data must never leave the device, so the browser is told to refuse
+ * connections to anywhere but the app's own origin.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "connect-src 'self'",
+  "img-src 'self' data:",
+  // Material Web and React set styles on elements.
+  "style-src 'self' 'unsafe-inline'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: "content-security-policy",
+    // The dev server needs inline scripts and a socket.
+    apply: "build",
+    transformIndexHtml: () => [
+      {
+        tag: "meta",
+        attrs: { "http-equiv": "Content-Security-Policy", content: CONTENT_SECURITY_POLICY },
+        injectTo: "head-prepend",
+      },
+    ],
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    contentSecurityPolicy(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "icons/icon-192.png", "icons/icon-512.png"],
-      manifest: {
-        name: "FIT File Tools",
-        short_name: "FIT Tools",
-        description: "Merge Garmin .fit activity files — private and ephemeral.",
-        theme_color: "#050505",
-        background_color: "#050505",
-        display: "standalone",
-        orientation: "portrait",
-        start_url: "/",
-        icons: [
-          {
-            src: "/icons/icon-192.png",
-            sizes: "192x192",
-            type: "image/png",
-            purpose: "any",
-          },
-          {
-            src: "/icons/icon-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any",
-          },
-          {
-            src: "/icons/icon-maskable-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "maskable",
-          },
-        ],
+      injectRegister: "script-defer",
+      // public/manifest.json is the only manifest.
+      manifest: false,
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,json,svg,png,woff2}"],
+        // The Garmin profile makes the worker large.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
     }),
   ],
-  server: {
-    proxy: {
-      "/api": {
-        target: process.env.VITE_API_URL ?? "http://localhost:8000",
-        changeOrigin: true,
-      },
-    },
-  },
+  worker: { format: "es" },
 });

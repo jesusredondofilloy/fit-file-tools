@@ -1,5 +1,5 @@
 {
-  "name": "fit-file-tools",
+  "name": "tracksplice",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,16 +10,21 @@
     "test": "vitest"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@fontsource-variable/google-sans-flex": "^6.0.2",
+    "@garmin/fitsdk": "^21.225.0",
+    "@material/web": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10",
-    "vite-plugin-pwa": "^0.20.5",
-    "vitest": "^2.1.5"
+    "@material-symbols/svg-400": "^0.51.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
   }
 }
