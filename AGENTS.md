@@ -1,97 +1,64 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Claude Code, Copilot, etc.) working on this repository.
+Instructions for AI coding agents working on this repository.
 
 ## Project Summary
 
-fit-file-tools is a full-stack web app for parsing and merging Garmin `.fit` files.
-- **Backend**: Python 3.12 + FastAPI, runs on a Hetzner VM
-- **Frontend**: React + Vite PWA, deployed to Vercel
-- Primary use case: merging two or more `.fit` files on Android via the installed PWA
+FIT File Tools is a PWA that merges Garmin `.fit` activities in the browser. It's a static React + Vite app on Vercel, with no server. Its main use is merging two or more files on Android from the installed app.
 
-See `ARCHITECTURE.md` for the full system design and data flow.
+See `ARCHITECTURE.md` for the design and for how each FIT message type is handled.
 
 ## Directory Layout
 
 ```
-backend/
-  api/          FastAPI app (main.py, routers)
-  parser/       fitparse wrappers — decode .fit → Python dicts
-  merger/       merge logic — combine parsed files into one .fit
-  tests/        pytest tests
-  requirements.txt
 frontend/
+  public/manifest.json   the only PWA manifest
   src/
-  public/
-    manifest.json   PWA manifest — do not remove
-  package.json
-  vite.config.ts
-docs/           Additional documentation
+    fit/                 reads and merges files, no React or DOM
+    engine/              runs fit/ in a Web Worker
+    components/          interface
+    styles/              Material 3 tokens and layout
+  vite.config.ts         service worker and Content Security Policy
+docs/                    plans
 ```
 
-## Development Setup
+## Commands
 
-### Backend
-
-```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn api.main:app --reload --port 8000
-```
-
-### Frontend
+Run these in `frontend/`:
 
 ```bash
-cd frontend
 npm install
-npm run dev        # dev server on :5173
-npm run build      # production build → dist/
+npm run dev
+npm test -- --run
+npm run build
 ```
 
-## Running Tests
-
-```bash
-# backend
-cd backend && pytest
-
-# frontend
-cd frontend && npm test
-```
+Tests and build must both pass before pushing. The service worker only runs in the production build, so check offline behaviour with `npm run preview`.
 
 ## Key Constraints
 
-- **No persistent file storage**: uploaded `.fit` files must be processed in memory or a temp dir and deleted immediately after the response. Never write user fitness data to disk permanently.
-- **CORS**: the FastAPI app must only allow the Vercel frontend origin (and `localhost` for dev). Do not open CORS to `*` in production.
-- **PWA manifest**: `frontend/public/manifest.json` is required for Android installability. Do not remove or rename it.
-- **Python version**: 3.12+. Do not use deprecated `fitparse` APIs.
-- **No auth in v1**: this is a personal single-user tool. Do not add authentication complexity unless explicitly asked.
+- **This repo is public.** Never commit real `.fit` files or any personal activity data. Tests use synthetic files from `src/fit/fixtures.ts`. Real ones can go in `frontend/local-files/`, which Git ignores.
+- **Activity data never leaves the device.** No uploads, analytics, map tiles or other third-party requests. Don't loosen the Content Security Policy.
+- **It must install and work offline.** Bundle fonts and icons, and keep `public/manifest.json`.
+- **Never lose data silently.** A merge keeps every record and lap or fails with an error. An optional message that can't be written must not fail the merge.
+- **No accounts and no server code** unless explicitly asked.
 
 ## Code Conventions
 
-### Python (backend)
-- Type hints on all function signatures
-- Pydantic models for all request/response schemas
-- Async endpoints (`async def`) throughout
-- No print statements — use `logging`
-- File processing logic lives in `parser/` and `merger/`, not in API route handlers
-
-### TypeScript (frontend)
-- Strict mode enabled
-- No `any` types
-- Components in `src/components/`, API calls in `src/api/`
-- The PWA must remain installable — do not break `manifest.json` or service worker config
-
-## Deployment Notes
-
-- Backend is deployed as a systemd service on Hetzner, fronted by nginx
-- Frontend auto-deploys to Vercel from the `main` branch
-- Environment variables: backend reads `ALLOWED_ORIGINS` for CORS config; frontend reads `VITE_API_URL` for the backend URL
+- TypeScript in strict mode, without `any`
+- `src/fit/` stays free of React and the DOM
+- Use `@garmin/fitsdk` from npm. Don't copy its source into the repo
+- Handling of a FIT message type is documented in the header of `src/fit/merge.ts` and in `ARCHITECTURE.md`. Update both
+- Only `@material/web` for components. Colours come from the tokens in `src/styles/tokens.css`: neutral, with one accent
+- Touch targets of at least 48 px, WCAG AA contrast, and support for keyboard, screen readers and reduced motion
+- Interface text is short and plain. Numbers and dates use the user's locale, in metric units
 
 ## Common Tasks
 
-**Add a new API endpoint**: create a router in `backend/api/routers/`, register it in `backend/api/main.py`, add a corresponding function in `src/api/` on the frontend.
+**Change how a message or field is merged**: edit `src/fit/merge.ts` or `src/fit/summary.ts` and add a test to `merge.test.ts` that decodes the merged file.
 
-**Add a new `.fit` processing feature**: implement it in `backend/parser/` or `backend/merger/`, write a pytest test against a real `.fit` file in `backend/tests/fixtures/`, then expose it via a new or existing endpoint.
+**Add an error**: add its code to `src/fit/errors.ts` and its text to `src/messages.ts`.
 
-**Test with real data**: place sample `.fit` files in `backend/tests/fixtures/` (gitignored by default — do not commit real activity files).
+## Deployment
+
+Vercel builds `main` for production and every other branch as a preview. See `DEPLOY.md`.

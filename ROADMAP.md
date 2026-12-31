@@ -1,46 +1,26 @@
 # Roadmap
 
-> **Next:** move the merge into the browser and drop the backend. See [the plan](docs/client-side-merge-plan.md). It replaces the Hetzner items below.
+## Done
 
-## Phase 1 — MVP (parse + merge)
+- [x] Merge two or more `.fit` files in the browser, with correct totals
+- [x] Installable PWA that works offline
+- [x] Summary of each activity and of the result
+- [x] Material 3 interface with route lines
 
-The minimum useful tool: upload `.fit` files on Android, merge them, download the result.
+## Next
 
-- [ ] Backend: parse `.fit` files with `fitparse`
-- [ ] Backend: merge 2+ `.fit` files into a single valid `.fit` file
-- [ ] Backend: `POST /api/merge` endpoint (multipart upload → file download)
-- [ ] Frontend: file picker for multiple `.fit` files
-- [ ] Frontend: merge button + download result
-- [ ] Frontend: PWA manifest (installable on Android)
-- [ ] Infrastructure: FastAPI deployed on Hetzner VM behind nginx
-- [ ] Infrastructure: Frontend deployed to Vercel
-- [ ] Infrastructure: TLS via Let's Encrypt
+- [ ] Check merges of real activities on Android and in Garmin Connect
+- [ ] Share `.fit` files from other apps straight to this one (step 4 of [the plan](docs/client-side-merge-plan.md))
 
-## Phase 2 — Parse & Inspect
+## Ideas
 
-Make it useful for understanding what's inside a file before and after merging.
+- [ ] Split or trim an activity
+- [ ] Heart rate zones and power curve
+- [ ] Charts of heart rate, power and speed over time
+- [ ] Export to CSV or JSON
 
-- [ ] `GET /api/parse` — return structured JSON summary of a `.fit` file
-- [ ] Frontend: display activity summary (distance, duration, avg HR, avg power, laps)
-- [ ] Frontend: display per-record data in a table
-- [ ] Support for common Garmin device profiles
+## Out of scope
 
-## Out of Scope (for now)
-
-- Multi-user accounts / authentication
-- Strava / Garmin Connect integration
-- Offline-first PWA (service worker caching)
-- Native Android app
-
-Go beyond raw data — compute meaningful training metrics.
-
-- [ ] Heart rate zone breakdown
-- [ ] Power curve (mean maximal power)
-- [ ] Lap summaries with TSS / IF (if power data available)
-- [ ] Export to CSV / JSON
-
-Visual output for activity review.
-
-- [ ] Route map (GPS track on a map)
-- [ ] Charts: HR, power, speed over time
-- [ ] Elevation profile
+- Accounts and any server code
+- Map tiles and analytics
+- Uploading to Garmin Connect or Strava

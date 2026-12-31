@@ -7,13 +7,6 @@ Thumbs.db
 .idea/
 *.swp
 
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-
 # Node / Vite
 node_modules/
 dist/
@@ -22,12 +15,7 @@ dist/
 
 # Environment
 .env
-.env.local
-.env.*.local
-
-# Test data — never commit real fitness activities
-backend/tests/fixtures/*.fit
-examples/
+.env.*
 
 # Build / coverage
 coverage/
@@ -39,3 +27,5 @@ coverage/
 # FIT files hold personal data and must never be committed
 *.fit
 *.FIT
+examples/
+frontend/local-files/
