@@ -9,7 +9,8 @@
     <meta name="description" content="Merge Garmin .fit activities into one file, on your own device." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <!-- Without credentials, previews behind Vercel's login couldn't be installed. -->
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
     <title>FIT File Tools</title>
   </head>
   <body>
