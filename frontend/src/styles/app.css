@@ -107,9 +107,29 @@ body {
 
 .app-menu md-menu {
   min-width: 160px;
-  --md-menu-container-color: var(--md-sys-color-surface-container-highest);
+  --md-menu-container-color: var(--md-sys-color-surface-container-high);
   --md-menu-container-shape: var(--md-sys-shape-corner-large);
+  --md-menu-top-space: 4px;
+  --md-menu-bottom-space: 4px;
   --md-menu-item-container-color: transparent;
+  --md-menu-item-one-line-container-height: 48px;
+  --md-menu-item-leading-space: 12px;
+  --md-menu-item-trailing-space: 16px;
+  /* Material's hover appears at once, so the item fades its own background. */
+  --md-menu-item-hover-state-layer-opacity: 0;
+  --md-menu-item-pressed-state-layer-opacity: 0.08;
+}
+
+.app-menu md-menu-item {
+  margin-inline: 4px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: background-color var(--md-sys-motion-duration-short4) ease-out;
+}
+
+@media (hover: hover) {
+  .app-menu md-menu-item:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+  }
 }
 
 main {
